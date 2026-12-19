@@ -1,0 +1,625 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Birthday Made of Love ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg,#fff0f5,#e9dcf9,#fce5ed);
+  font-family: 'Poppins',sans-serif;
+  color: #80566f;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.screen {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 18px;
+  position: relative;
+}
+
+.screen.active {
+  display: flex;
+}
+
+h1 {
+  font-family: 'Great Vibes',cursive;
+  font-weight: normal;
+  color: #b65d89;
+  font-size: clamp(45px,10vw,75px);
+}
+
+.subtitle {
+  font-size: 13px;
+  letter-spacing: .5px;
+  margin: 15px 0 25px;
+  line-height: 1.8;
+}
+
+button {
+  border: none;
+  padding: 14px 27px;
+  border-radius: 35px;
+  background: linear-gradient(135deg,#d98bb2,#aa82c9);
+  color: white;
+  font-family: 'Poppins',sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 7px 20px #c99bbd66;
+  transition: .3s;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+.small {
+  font-size: 11px;
+  margin-top: 15px;
+  opacity: .7;
+}
+
+.sparkle {
+  position: absolute;
+  color: white;
+  font-size: 25px;
+  animation: twinkle 2s infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  to {opacity:.2;transform:scale(.7);}
+}
+
+/* CAKE */
+
+.cake-area {
+  position: relative;
+  width: 280px;
+  height: 240px;
+  margin: 35px auto;
+}
+
+.plate {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 280px;
+  height: 24px;
+  background: linear-gradient(#fff,#e9d5e3);
+  border-radius: 50%;
+  box-shadow: 0 10px 20px #9c627433;
+}
+
+.cake {
+  position: absolute;
+  bottom: 15px;
+  left: 20px;
+  width: 240px;
+  height: 130px;
+  background: linear-gradient(90deg,#d88d9f,#f7cbd2,#d98b9c);
+  border-radius: 15px 15px 25px 25px;
+  box-shadow: inset -12px 0 20px #a75c7444,
+              0 10px 20px #a75c7433;
+}
+
+.icing {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 240px;
+  height: 48px;
+  background: #fff0ed;
+  border-radius: 50%;
+  box-shadow: inset 0 -7px #e8b6c3;
+}
+
+.icing:after {
+  content: "♡  ♡  ♡  ♡  ♡";
+  position: absolute;
+  top: 60px;
+  left: 20px;
+  color: white;
+  font-size: 22px;
+  letter-spacing: 8px;
+}
+
+.candle {
+  position: absolute;
+  bottom: 145px;
+  left: 133px;
+  width: 15px;
+  height: 65px;
+  background: repeating-linear-gradient(
+    135deg,#fff,#fff 7px,#e8a2bc 7px,#e8a2bc 14px
+  );
+  border-radius: 4px;
+  z-index: 3;
+}
+
+.flame {
+  position: absolute;
+  top: -27px;
+  left: 1px;
+  width: 13px;
+  height: 23px;
+  background: #ffb52e;
+  border-radius: 50% 50% 45% 45%;
+  box-shadow: 0 0 20px 8px #ffc45b99;
+  animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+  to {transform:scale(.8) rotate(5deg);}
+}
+
+.flame.off {
+  display: none;
+}
+
+.smoke {
+  display: none;
+  position: absolute;
+  top: -48px;
+  left: 0;
+  font-size: 23px;
+  color: #aaa;
+}
+
+/* BALLOONS */
+
+#balloonContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -160px;
+  width: 75px;
+  height: 100px;
+  border-radius: 50% 50% 45% 45%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: inset -10px -10px 15px #00000015,
+              inset 8px 8px 15px #ffffff77,
+              0 8px 15px #b58aa344;
+  animation: floatUp 12s linear forwards;
+}
+
+.balloon span {
+  color: white;
+  font-size: 28px;
+  font-family: 'Great Vibes',cursive;
+  z-index: 2;
+}
+
+.balloon:after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  transform: rotate(45deg);
+}
+
+.string {
+  position: absolute;
+  width: 1px;
+  height: 55px;
+  background: #b68ba3;
+  bottom: -60px;
+  left: 50%;
+}
+
+@keyframes floatUp {
+  from {transform:translateY(0) rotate(-5deg);}
+  to {transform:translateY(-120vh) rotate(7deg);}
+}
+
+/* POPUP */
+
+.popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #4b344a99;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.message-card {
+  background: linear-gradient(145deg,#fff8fc,#f1e7ff);
+  border: 2px solid white;
+  border-radius: 25px;
+  padding: 35px 25px;
+  max-width: 380px;
+  width: 100%;
+  box-shadow: 0 15px 50px #38213a55;
+  animation: appear .4s ease;
+}
+
+@keyframes appear {
+  from {transform:scale(.7);opacity:0;}
+  to {transform:scale(1);opacity:1;}
+}
+
+.message-card h2 {
+  font-family: 'Great Vibes',cursive;
+  font-size: 40px;
+  color: #b65d89;
+  margin-bottom: 15px;
+}
+
+.message-card p {
+  font-size: 13px;
+  line-height: 2;
+  color: #795a75;
+}
+
+.close {
+  margin-top: 22px;
+}
+
+/* FINAL */
+
+.final-text {
+  max-width: 550px;
+  line-height: 2.1;
+  font-size: 13px;
+  padding: 20px;
+}
+
+.heart {
+  color: #d76d9b;
+  font-size: 40px;
+  animation: heartbeat 1s infinite alternate;
+}
+
+@keyframes heartbeat {
+  to {transform:scale(1.2);}
+}
+
+#progress {
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="balloonContainer"></div>
+
+<!-- FIRST SCREEN -->
+
+<section class="screen active" id="intro">
+
+<span class="sparkle" style="top:15%;left:15%">✧</span>
+<span class="sparkle" style="top:25%;right:15%">♡</span>
+<span class="sparkle" style="bottom:20%;left:20%">✦</span>
+<span class="sparkle" style="bottom:15%;right:15%">✧</span>
+
+<h1>Hey, Birthday Girl!</h1>
+
+<p class="subtitle">
+Someone has prepared a little surprise for you...
+</p>
+
+<button onclick="showCake()">
+Open your surprise ♡
+</button>
+
+<p class="small">
+Made with love, from your favourite people.
+</p>
+
+</section>
+
+
+<!-- CAKE SCREEN -->
+
+<section class="screen" id="cakeScreen">
+
+<h1>Make a wish!</h1>
+
+<p class="subtitle">
+Close your eyes, take a deep breath and blow your candle.
+</p>
+
+<div class="cake-area">
+
+<div class="plate"></div>
+
+<div class="cake">
+<div class="icing"></div>
+</div>
+
+<div class="candle">
+
+<div class="flame" id="flame"></div>
+
+<div class="smoke" id="smoke">〰</div>
+
+</div>
+
+</div>
+
+<button id="blowBtn" onclick="blowCandle()">
+Blow the candle 🕯️
+</button>
+
+<p class="small" id="cakeHint">
+Make your wish before blowing!
+</p>
+
+</section>
+
+
+<!-- BALLOON SCREEN -->
+
+<section class="screen" id="balloonScreen">
+
+<h1>Surprise, Sweetheart!</h1>
+
+<p class="subtitle">
+A little piece of love from each of us. ♡
+</p>
+
+<p>Tap each floating balloon to read your message!</p>
+
+<p id="progress">Waiting for your surprises...</p>
+
+<button style="margin-top:35px" onclick="showFinal()">
+Read your final surprise ♡
+</button>
+
+</section>
+
+
+<!-- FINAL SCREEN -->
+
+<section class="screen" id="finalScreen">
+
+<div class="heart">♥</div>
+
+<h1>Our Birthday Girl</h1>
+
+<p class="final-text">
+
+Who knew that a few strangers on the internet
+could turn into such a beautiful part of our lives?
+
+We may have met through screens, but the love,
+laughter, memories and friendship we share are real.
+
+Distance may keep us apart, but it will never
+change how much you mean to us.
+
+Thank you for being you. We hope this new year
+brings you every little thing your heart wishes for.
+
+Here's to more memories, more laughter and
+hopefully one day, meeting for real.
+
+We love you endlessly! ♡
+
+</p>
+
+<h1 style="font-size:45px">Happy Birthday!</h1>
+
+<p class="subtitle">Forever your online family ♡</p>
+
+</section>
+
+
+<!-- MESSAGE POPUP -->
+
+<div class="popup" id="popup" onclick="closePopup()">
+
+<div class="message-card" onclick="event.stopPropagation()">
+
+<h2 id="sender">A message for you</h2>
+
+<p id="message"></p>
+
+<button class="close" onclick="closePopup()">
+Back to the balloons ♡
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* CUSTOMISE YOUR GROUP MESSAGES HERE */
+
+const messages = [
+
+{
+name: "Friend One ♡",
+text: "Write your heartfelt birthday message here. Tell her how special she is to you and how grateful you are to have met her."
+},
+
+{
+name: "Friend Two ♡",
+text: "Your birthday deserves all the happiness in the world! Thank you for making our little online family brighter."
+},
+
+{
+name: "Friend Three ♡",
+text: "Even though we met online, you've become someone so important to me. I hope all your dreams come true."
+},
+
+{
+name: "Friend Four ♡",
+text: "Here's to endless laughter, silly conversations, beautiful memories and a friendship that distance cannot change."
+},
+
+{
+name: "Friend Five ♡",
+text: "You deserve every beautiful thing life has to offer. Never forget how loved and appreciated you are."
+},
+
+{
+name: "Friend Six ♡",
+text: "One day, we'll turn all these online conversations into real-life memories. Until then, sending you the biggest hug!"
+}
+
+];
+
+const colours = [
+"#e9a6c2",
+"#b9a5df",
+"#f5c1c9",
+"#c5b2e8",
+"#edb4d0",
+"#d6b3ce"
+];
+
+let opened = new Set();
+let blown = false;
+
+function changeScreen(id) {
+
+document.querySelectorAll(".screen").forEach(screen => {
+screen.classList.remove("active");
+});
+
+document.getElementById(id).classList.add("active");
+
+}
+
+function showCake() {
+changeScreen("cakeScreen");
+}
+
+function blowCandle() {
+
+if(blown) return;
+
+blown = true;
+
+document.getElementById("flame").classList.add("off");
+
+document.getElementById("smoke").style.display = "block";
+
+document.getElementById("blowBtn").style.display = "none";
+
+document.getElementById("cakeHint").innerText =
+"Your wish has been made! ✨";
+
+setTimeout(() => {
+
+changeScreen("balloonScreen");
+
+launchBalloons();
+
+},1800);
+
+}
+
+function launchBalloons() {
+
+messages.forEach((item,index) => {
+
+setTimeout(() => {
+
+const balloon = document.createElement("div");
+
+balloon.className = "balloon";
+
+balloon.style.left = (5 + Math.random()*80) + "vw";
+
+balloon.style.background = colours[index % colours.length];
+
+balloon.innerHTML = `
+<span>♡</span>
+<div class="string"></div>
+`;
+
+balloon.addEventListener("click", () => {
+
+openMessage(index);
+
+});
+
+document.getElementById("balloonContainer").appendChild(balloon);
+
+setTimeout(() => {
+
+balloon.remove();
+
+},12000);
+
+},index*1300);
+
+});
+
+}
+
+function openMessage(index) {
+
+if(opened.has(index)) return;
+
+opened.add(index);
+
+document.getElementById("sender").innerText =
+messages[index].name;
+
+document.getElementById("message").innerText =
+messages[index].text;
+
+document.getElementById("popup").style.display = "flex";
+
+document.getElementById("progress").innerText =
+"Messages opened: " + opened.size + " / " + messages.length;
+
+}
+
+function closePopup() {
+
+document.getElementById("popup").style.display = "none";
+
+}
+
+function showFinal() {
+
+changeScreen("finalScreen");
+
+document.getElementById("popup").style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>
